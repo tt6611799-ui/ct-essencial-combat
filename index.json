@@ -46,10 +46,12 @@
     "sports": ["Boxe", "Muay Thai", "Jiu-Jitsu"],
     "team": {
       "boxe": ["Anderson", "Derick", "Pedro", "Marclei"],
-      "muayThai": ["Alan", "Marcelo", "Murilo"],
-      "jiuJitsu": ["Faixa Preta (nome não informado)"]
+      "muayThai": ["Alan", "Marcelo"],
+      "jiuJitsu": ["Jonathas"],
+      "note": "Instrutores para Boxe e Muay Thai; Jonathas é professor de Jiu-Jitsu. Murilo foi removido do site em 12/08/2026 a pedido do dono; a foto segue em assets/images/equipe/murilo-muaythai.png caso precise voltar."
     },
     "telephone": "+55 75 98178-9140",
+    "openingHours": "Segunda a sexta, 06:00-21:30. Nao abre aos sabados (corrigido pelo dono em 12/08/2026; o briefing original informava sabado 08:00-11:00).",
     "whatsapp": "https://wa.me/5575981789140",
     "instagram": "https://www.instagram.com/ct_essencial.combat/",
     "address": {
