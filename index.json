@@ -1,0 +1,85 @@
+{
+  "project": {
+    "name": "CT Essencial Combat",
+    "type": "static-website",
+    "language": "pt-BR",
+    "version": "2.0",
+    "entryPoint": "index.html",
+    "title": "CT Essencial Combat | Boxe, Muay Thai e Jiu-Jitsu em Feira de Santana",
+    "description": "Treine Boxe, Muay Thai e Jiu-Jitsu no CT Essencial Combat, no Calumbi, em Feira de Santana. Turmas para diferentes níveis. Agende sua aula experimental.",
+    "notes": "v2: redesign enxuto mantendo a identidade visual (azul-marinho/preto/branco/azul vibrante, Barlow Condensed + Inter). Removidas as seções de depoimentos fictícios, galeria de estoque, história e formulário de contato longo em favor de CTAs diretos para o WhatsApp. Adicionada seção de Planos (valores oficiais mensal/combat/semestral) e selo de aceite Wellhub/TotalPass. v2.1: seção Professores expandida de 4 para 8 instrutores reais (Boxe, Muay Thai e Jiu-Jitsu), com fotos de estúdio novas em assets/images/equipe/. v2.2: banner do hero trocado de imagem estática para vídeo em loop (assets/video/), com fonte específica mais leve para telas ≤760px via <source media>. v2.3: seção 'comece aqui' também virou vídeo em loop; hambúrguer reposicionado para a direita no mobile (bug: ficava colado na logo porque .main-nav vira position:fixed e sai do fluxo); adicionadas animações de atenção (barra de progresso de leitura, varredura de brilho nos botões, sublinhado animado nas palavras em destaque, levitação no plano em destaque); texto do selo de parceiros reduzido para 'Também aceitamos Wellhub e TotalPass'. Fotos antigas (professor-*.png, hero-combat-v2.*) preservadas mas não usadas. Versão v1 preservada em v1-backup/.",
+    "sections": ["hero", "modalidades", "planos", "diferenciais", "comece-aqui", "professores", "horarios", "faq", "cta-final-e-contato", "footer"]
+  },
+  "files": {
+    "html": "index.html",
+    "stylesheet": "style.css",
+    "javascript": "script.js"
+  },
+  "assets": {
+    "imagesDirectory": "assets/images",
+    "images": [
+      "assets/images/equipe/anderson-boxe-banner.png",
+      "assets/images/equipe/derick-boxe.png",
+      "assets/images/equipe/pedro-boxe.png",
+      "assets/images/equipe/marclei-boxe.png",
+      "assets/images/equipe/alan-muaythai.png",
+      "assets/images/equipe/marcelo-muaythai.png",
+      "assets/images/equipe/murilo-muaythai.png",
+      "assets/images/equipe/jiujitsu-professor.png",
+      "assets/images/parceiros-wellhub-totalpass.png",
+      "assets/images/professor-orientando-aluno.jpg",
+      "assets/images/horarios-oficiais.png",
+      "assets/images/logo-essencial-combat-v2.png",
+      "assets/images/logo-essencial-combat.png"
+    ],
+    "unused": [
+      "assets/images/hero-combat-v2.jpg",
+      "assets/images/hero-combat-v2.png",
+      "assets/images/professor-anderson.png",
+      "assets/images/professor-derick.png",
+      "assets/images/professor-marclei.png",
+      "assets/images/professor-pedro.png"
+    ]
+  },
+  "business": {
+    "name": "CT Essencial Combat",
+    "sports": ["Boxe", "Muay Thai", "Jiu-Jitsu"],
+    "team": {
+      "boxe": ["Anderson", "Derick", "Pedro", "Marclei"],
+      "muayThai": ["Alan", "Marcelo", "Murilo"],
+      "jiuJitsu": ["Faixa Preta (nome não informado)"]
+    },
+    "telephone": "+55 75 98178-9140",
+    "whatsapp": "https://wa.me/5575981789140",
+    "instagram": "https://www.instagram.com/ct_essencial.combat/",
+    "address": {
+      "street": "Avenida Tomé de Souza, 350",
+      "district": "Calumbi",
+      "city": "Feira de Santana",
+      "state": "BA",
+      "postalCode": "44023-432",
+      "country": "BR"
+    },
+    "plans": {
+      "mensal": {"modalidades": 1, "3dias": "R$ 119,99", "2dias": "R$ 99,99", "5dias": "R$ 159,99"},
+      "combat": {"modalidades": 2, "3dias": "R$ 179,99", "2dias": "R$ 139,99"},
+      "semestral": {"modalidades": 1, "duracao": "6 meses", "3dias": "R$ 99,99/mês", "2dias": "R$ 79,99/mês", "5dias": "R$ 139,99/mês"}
+    },
+    "partnerships": {
+      "wellhub": {"checkinsPerWeek": 3, "restriction": "limitado a 1 modalidade de luta"},
+      "totalpass": {"checkinsPerWeek": 2, "restriction": "limitado a 1 modalidade de luta"}
+    }
+  },
+  "deployment": {
+    "provider": "Vercel",
+    "publicUrl": "https://ct-essencial-combat.vercel.app",
+    "publishDirectory": ".",
+    "notes": "Deploy via `vercel --prod --yes` a partir desta pasta (projeto felipe-60ea/ct-essencial-combat). Netlify (elaborate-fairy-81f20e.netlify.app) foi a tentativa anterior e ficou com imagens quebradas; não é mais o deploy ativo.",
+    "requiredPaths": [
+      "index.html",
+      "style.css",
+      "script.js",
+      "assets/images"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+# Vercel (contém IDs do projeto e cache local do deploy)
+.vercel
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/

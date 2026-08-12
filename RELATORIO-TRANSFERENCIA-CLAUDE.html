@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relatório de transferência — CT Essencial Combat</title>
+  <style>
+    :root{--bg:#06111d;--panel:#0b1b2c;--panel2:#10263d;--line:#244762;--blue:#1888ea;--light:#eef6ff;--muted:#a8bacb;--ok:#42d392;--warn:#ffc857;--bad:#ff6b6b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#03080d,#071728 45%,#06111d);color:var(--light);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}a{color:#69b7ff}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.hero{padding:72px 0 46px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 85% 15%,#145da066,transparent 35%)}.eyebrow{color:#69b7ff;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:800}.hero h1{font-size:clamp(2.4rem,6vw,5.2rem);line-height:.95;max-width:900px;margin:.25em 0}.hero p{max-width:760px;color:var(--muted);font-size:1.12rem}.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.badge{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:#081827}.toc{position:sticky;top:0;z-index:5;background:#06111deb;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.toc .wrap{display:flex;gap:19px;padding:13px 0;overflow:auto;white-space:nowrap}.toc a{text-decoration:none;color:var(--muted);font-size:.88rem}.toc a:hover{color:white}main{padding:40px 0 80px}section{margin:0 0 28px;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#0b1b2ce8,#081522e8);box-shadow:0 16px 50px #0005}h2{font-size:clamp(1.65rem,3vw,2.45rem);line-height:1.1;margin:0 0 20px}h3{margin:24px 0 7px;color:#d9edff}p{margin:.55em 0;color:#c7d4df}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel2);border:1px solid var(--line);padding:17px;border-radius:13px}.card strong{display:block;color:white;font-size:1.04rem}.card p{font-size:.93rem}.status{border-left:5px solid var(--warn)}.status.bad{border-color:var(--bad)}.status.ok{border-color:var(--ok)}code,pre{font-family:Consolas,monospace}code{background:#02080d;padding:2px 6px;border-radius:5px;color:#8bc6ff}pre{padding:18px;background:#02080d;border:1px solid var(--line);border-radius:12px;color:#b9daf7;overflow:auto;white-space:pre-wrap}.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:24px}.timeline article{position:relative;margin:0 0 24px}.timeline article:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px #1888ea22}.timeline time{color:#69b7ff;font-weight:700}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--line);padding:9px;vertical-align:top}th{background:#102d49;color:white;text-align:left}td{color:#c9d9e5}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.asset{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#07121e}.asset img{width:100%;aspect-ratio:4/3;display:block;object-fit:contain;background:#02070c}.asset div{padding:13px}.asset b{display:block;overflow-wrap:anywhere}.asset small{color:var(--muted)}ul{padding-left:22px;color:#c7d4df}.callout{padding:16px;border-radius:12px;background:#1888ea17;border:1px solid #1888ea66}.critical{background:#ff6b6b11;border-color:#ff6b6b66}.filetree{line-height:1.45}.footer{color:var(--muted);text-align:center;padding:0 0 60px}@media(max-width:800px){.grid,.grid3,.gallery{grid-template-columns:1fr}section{padding:20px}.hero{padding-top:52px}}
+  </style>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    <span class="eyebrow">Documento de handoff • 6 de agosto de 2026</span>
+    <h1>CT Essencial Combat</h1>
+    <p>Memória operacional e técnica consolidada para continuar o projeto em outra ferramenta ou com outro assistente. Este documento registra objetivos, decisões, conteúdo, arquivos, imagens, publicação e pendências conhecidas.</p>
+    <div class="badges"><span class="badge">HTML + CSS + JavaScript</span><span class="badge">Responsivo</span><span class="badge">Netlify</span><span class="badge">Boxe • Muay Thai • Jiu-Jitsu</span></div>
+  </div></header>
+
+  <nav class="toc"><div class="wrap"><a href="#resumo">Resumo</a><a href="#historico">Histórico</a><a href="#marca">Marca e conteúdo</a><a href="#horarios">Horários</a><a href="#arquivos">Arquivos</a><a href="#imagens">Imagens</a><a href="#publicacao">Publicação</a><a href="#pendencias">Pendências</a><a href="#claude">Instruções ao Claude</a></div></nav>
+
+  <main class="wrap">
+    <section id="resumo">
+      <span class="eyebrow">Visão geral</span><h2>Resumo executivo</h2>
+      <div class="grid">
+        <div class="card"><strong>Objetivo</strong><p>Site institucional do CT Essencial Combat para apresentar modalidades, professores, benefícios e horários, conduzindo o visitante ao agendamento pelo WhatsApp.</p></div>
+        <div class="card"><strong>Direção visual</strong><p>Identidade premium, esportiva e sóbria em azul-marinho, preto, branco e azul vibrante, com tipografia forte e linguagem de disciplina, evolução e segurança.</p></div>
+        <div class="card"><strong>Tecnologia principal</strong><p>Versão estática em <code>index.html</code>, <code>style.css</code> e <code>script.js</code>, sem backend e sem banco de dados.</p></div>
+        <div class="card"><strong>Estado atual</strong><p>O site está publicado no Netlify, porém a publicação pública perdeu as imagens locais. A versão completa e correta está preservada nesta pasta.</p></div>
+      </div>
+      <h3>Dados oficiais aplicados</h3>
+      <ul><li>Nome: CT Essencial Combat</li><li>Modalidades: Boxe, Muay Thai e Jiu-Jitsu</li><li>Telefone/WhatsApp: (75) 98178-9140</li><li>Instagram: @ct_essencial.combat</li><li>Endereço: Avenida Tomé de Souza, 350, Calumbi, Feira de Santana — BA, CEP 44023-432</li><li>Funcionamento informado: segunda a sexta, 06:00–21:30; sábado, 08:00–11:00</li></ul>
+    </section>
+
+    <section id="historico">
+      <span class="eyebrow">Memória do trabalho</span><h2>Linha do tempo do projeto</h2>
+      <div class="timeline">
+        <article><time>1. Briefing e copy</time><p>Foi fornecido um briefing extenso com toda a copy desejada, requisitos de design, responsividade, acessibilidade, SEO, seções e interações. O front-end deveria funcionar diretamente ao abrir o HTML.</p></article>
+        <article><time>2. Primeira versão</time><p>Foi criada uma landing page completa em HTML, CSS e JavaScript puro, com cabeçalho fixo, hero, modalidades, benefícios, iniciantes, história, professores, diferenciais, processo, horários, depoimentos, galeria, FAQ, CTA, contato e rodapé.</p></article>
+        <article><time>3. Inclusão dos professores e horários</time><p>As imagens de Derick, Pedro, Anderson e Marclei foram incorporadas. A imagem oficial da grade foi interpretada e convertida em uma tabela HTML responsiva.</p></article>
+        <article><time>4. Redução de excesso visual</time><p>O usuário considerou a página carregada. O banner, a logo e a área de horários foram refeitos mantendo a identidade azul, preta e metálica, com hierarquia mais limpa.</p></article>
+        <article><time>5. Informações locais</time><p>Foram incorporados telefone, Instagram, endereço, modalidades, funcionamento e links úteis associados ao CT Essencial Combat.</p></article>
+        <article><time>6. Foto de orientação</time><p>A imagem da seção para iniciantes foi ajustada para representar um professor orientando um aluno, preservando a estrutura da página.</p></article>
+        <article><time>7. Publicação</time><p>O site foi publicado em <a href="https://elaborate-fairy-81f20e.netlify.app/">elaborate-fairy-81f20e.netlify.app</a>.</p></article>
+        <article><time>8. Falha encontrada</time><p>Após a publicação, imagens locais — inclusive a logo — passaram a retornar sem conteúdo. Foi confirmado que o HTML está online, mas a pasta <code>assets/images</code> não foi incluída corretamente no deploy público.</p></article>
+        <article><time>9. Manifesto JSON</time><p>Foi criado o arquivo <code>index.json</code> para registrar metadados, arquivos, imagens, dados do negócio e configuração lógica da publicação. Ele não substitui o <code>index.html</code>.</p></article>
+      </div>
+    </section>
+
+    <section id="marca">
+      <span class="eyebrow">Direção de produto</span><h2>Marca, público e conteúdo</h2>
+      <div class="grid3">
+        <div class="card"><strong>Valores</strong><p>Força, disciplina, confiança, profissionalismo, segurança, respeito, persistência, humildade e companheirismo.</p></div>
+        <div class="card"><strong>Público</strong><p>Iniciantes, alunos intermediários e avançados que buscam condicionamento, técnica, defesa pessoal, redução de estresse ou competição.</p></div>
+        <div class="card"><strong>Conversão principal</strong><p>Agendamento de aula experimental pelo WhatsApp, com chamadas distribuídas ao longo da página.</p></div>
+      </div>
+      <h3>Estrutura atual da página</h3>
+      <p>Início; faixa de modalidades; apresentação; modalidades; benefícios; seção para iniciantes; história; professores; diferenciais; processo de início; grade de horários; depoimentos; galeria; perguntas frequentes; chamada final; contato; mapa e rodapé.</p>
+      <h3>Interações implementadas</h3>
+      <p>Menu móvel, cabeçalho ao rolar, navegação suave, links de WhatsApp, animações de entrada, acordeão de FAQ, carrossel de depoimentos, lightbox de galeria, validação de formulário, botão de voltar ao topo e respeito a <code>prefers-reduced-motion</code>.</p>
+    </section>
+
+    <section id="horarios">
+      <span class="eyebrow">Grade transcrita da imagem oficial</span><h2>Horários usados no site</h2>
+      <div style="overflow:auto"><table>
+        <thead><tr><th>Dia</th><th>Boxe</th><th>Jiu-Jitsu</th><th>Muay Thai</th></tr></thead>
+        <tbody>
+          <tr><th>Segunda</th><td>06:00–07:00<br>12:00–13:00<br>19:30–20:30</td><td>18:30–19:30 Kids</td><td>17:30–18:30</td></tr>
+          <tr><th>Terça</th><td>18:30–19:30</td><td>12:00–13:00<br>20:30–21:30</td><td>19:30–20:30</td></tr>
+          <tr><th>Quarta</th><td>06:00–07:00<br>12:00–13:00<br>19:30–20:30</td><td>18:30–19:30 Kids</td><td>17:30–18:30</td></tr>
+          <tr><th>Quinta</th><td>18:30–19:30</td><td>12:00–13:00<br>20:30–21:30</td><td>19:30–20:30</td></tr>
+          <tr><th>Sexta</th><td>06:00–07:00<br>12:00–13:00<br>19:30–20:30</td><td>13:00–14:00<br>18:30–19:30</td><td>Sem aula</td></tr>
+        </tbody>
+      </table></div>
+      <p class="callout">A imagem de referência original está preservada como <code>assets/images/horarios-oficiais.png</code>. Alterações futuras devem ser confirmadas diretamente com a equipe pelo WhatsApp.</p>
+    </section>
+
+    <section id="arquivos">
+      <span class="eyebrow">Estrutura para transferência</span><h2>Arquivos principais</h2>
+      <pre class="filetree">ct-essencial-combat/
+├── index.html                         Página principal executável
+├── style.css                         Estilos e responsividade
+├── script.js                         Interações da interface
+├── index.json                        Manifesto de dados do projeto
+├── README.md                         Instruções básicas
+├── RELATORIO-TRANSFERENCIA-CLAUDE.html Este documento
+├── briefing-original.txt             Copy e briefing integral fornecidos
+└── assets/
+    └── images/                       Todas as imagens locais</pre>
+      <div class="callout"><strong>Como executar:</strong> abra <code>index.html</code> diretamente no navegador. Para publicar, envie o conteúdo inteiro da pasta, mantendo <code>assets/images</code> ao lado do HTML, CSS e JavaScript.</div>
+    </section>
+
+    <section id="imagens">
+      <span class="eyebrow">Galeria de ativos</span><h2>Imagens criadas, tratadas ou extraídas</h2>
+      <p>Todos os arquivos abaixo estão incluídos no pacote. As classificações “criada”, “tratada” ou “extraída” refletem a função do ativo no fluxo do projeto; os arquivos de origem devem ser mantidos para futuras substituições e ajustes.</p>
+      <div class="gallery">
+        <figure class="asset"><img src="assets/images/hero-combat-v2.jpg" alt="Banner hero em JPG"><div><b>hero-combat-v2.jpg</b><small>Banner otimizado usado no topo.</small></div></figure>
+        <figure class="asset"><img src="assets/images/hero-combat-v2.png" alt="Banner hero em PNG"><div><b>hero-combat-v2.png</b><small>Versão PNG do novo banner.</small></div></figure>
+        <figure class="asset"><img src="assets/images/logo-essencial-combat-v2.png" alt="Nova logo"><div><b>logo-essencial-combat-v2.png</b><small>Nova versão visual da logo.</small></div></figure>
+        <figure class="asset"><img src="assets/images/logo-essencial-combat.png" alt="Logo aplicada no site"><div><b>logo-essencial-combat.png</b><small>Logo referenciada pelo cabeçalho e rodapé.</small></div></figure>
+        <figure class="asset"><img src="assets/images/horarios-oficiais.png" alt="Imagem da grade oficial"><div><b>horarios-oficiais.png</b><small>Referência para a tabela de aulas.</small></div></figure>
+        <figure class="asset"><img src="assets/images/professor-derick.png" alt="Professor Derick"><div><b>professor-derick.png</b><small>Imagem recortada do professor Derick.</small></div></figure>
+        <figure class="asset"><img src="assets/images/professor-pedro.png" alt="Professor Pedro"><div><b>professor-pedro.png</b><small>Imagem recortada do professor Pedro.</small></div></figure>
+        <figure class="asset"><img src="assets/images/professor-anderson.png" alt="Professor Anderson"><div><b>professor-anderson.png</b><small>Imagem recortada do professor Anderson.</small></div></figure>
+        <figure class="asset"><img src="assets/images/professor-marclei.png" alt="Professor Marclei"><div><b>professor-marclei.png</b><small>Imagem recortada do professor Marclei.</small></div></figure>
+        <figure class="asset"><img src="assets/images/professor-orientando-aluno.jpg" alt="Professor orientando aluno"><div><b>professor-orientando-aluno.jpg</b><small>Foto corrigida para a seção de iniciantes.</small></div></figure>
+      </div>
+      <p class="callout">O HTML também usa fotografias externas do Unsplash em algumas áreas. Essas imagens dependem da internet e devem ser substituídas por fotos oficiais locais quando possível.</p>
+    </section>
+
+    <section id="publicacao">
+      <span class="eyebrow">Hospedagem</span><h2>Estado da publicação</h2>
+      <div class="card status bad"><strong>Netlify — publicação incompleta</strong><p>URL: <a href="https://elaborate-fairy-81f20e.netlify.app/">https://elaborate-fairy-81f20e.netlify.app/</a>. O HTML abre, mas as imagens locais falham. A verificação confirmou <code>naturalWidth = 0</code> para <code>assets/images/logo-essencial-combat.png</code>, indicando que o arquivo não foi encontrado/servido no deploy.</p></div>
+      <h3>Causa mais provável</h3><p>Foi enviado apenas parte do conteúdo ou um ZIP com uma estrutura de pastas diferente da raiz de publicação esperada. O arquivo <code>index.html</code> precisa estar na raiz publicada e a pasta <code>assets</code> precisa estar na mesma raiz.</p>
+      <h3>Correção recomendada</h3>
+      <ol><li>Descompactar este pacote.</li><li>Entrar na pasta <code>ct-essencial-combat</code>.</li><li>Selecionar juntos <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, <code>index.json</code> e a pasta <code>assets</code>.</li><li>Publicar todos esses itens como raiz do site.</li><li>Depois testar diretamente a URL <code>/assets/images/logo-essencial-combat.png</code>.</li></ol>
+    </section>
+
+    <section id="pendencias">
+      <span class="eyebrow">Próximas ações</span><h2>Pendências e cuidados</h2>
+      <div class="grid">
+        <div class="card status bad"><strong>Republicar imagens</strong><p>É a pendência crítica. Sem a pasta de assets, logo, professores e banner não aparecem.</p></div>
+        <div class="card status"><strong>Revisar depoimentos</strong><p>Os depoimentos originários do briefing eram demonstrativos. Confirmar nomes e autorização antes de mantê-los publicamente.</p></div>
+        <div class="card status"><strong>Confirmar horários</strong><p>A tabela segue a imagem oficial fornecida, mas deve ser validada com a academia antes de alterações ou campanhas.</p></div>
+        <div class="card status"><strong>Direitos das fotos</strong><p>Confirmar direito de uso das fotos dos professores e substituir imagens externas por fotografias oficiais sempre que possível.</p></div>
+        <div class="card status"><strong>Logo usada pelo HTML</strong><p>O site aponta para <code>logo-essencial-combat.png</code>. Se a versão v2 for a definitiva, atualizar as referências ou substituir o arquivo preservando o nome.</p></div>
+        <div class="card status"><strong>Domínio definitivo</strong><p>O endereço atual é temporário do Netlify. Depois da validação, configurar domínio próprio e atualizar canonical/Open Graph.</p></div>
+      </div>
+    </section>
+
+    <section id="claude">
+      <span class="eyebrow">Prompt de continuidade</span><h2>Instruções prontas para o Claude</h2>
+      <pre>Você está recebendo o projeto “CT Essencial Combat”.
+
+Leia primeiro RELATORIO-TRANSFERENCIA-CLAUDE.html, depois index.html, style.css, script.js, index.json e briefing-original.txt.
+
+Objetivo: continuar e publicar corretamente o site institucional do CT Essencial Combat sem perder a estrutura visual já aprovada.
+
+Regras importantes:
+1. Preserve a versão estática HTML/CSS/JavaScript e a responsividade.
+2. Não remova nem renomeie assets sem atualizar todas as referências.
+3. Mantenha telefone, Instagram, endereço e grade de horários documentados no relatório.
+4. Trate a pasta assets/images como obrigatória no deploy.
+5. Antes de publicar, valide que todas as imagens locais carregam e que não há rolagem horizontal no celular.
+6. Preserve a direção visual azul-marinho, preto, branco e azul vibrante.
+7. A conversão principal é o agendamento pelo WhatsApp.
+8. Não invente informações, professores, preços, planos ou horários.
+9. Confirme depoimentos e direitos de imagem antes do uso público.
+10. A publicação Netlify atual está incompleta porque não serve as imagens locais; corrija o deploy da pasta inteira.</pre>
+      <p class="callout critical"><strong>Observação:</strong> este relatório contém toda a memória operacional útil disponível no projeto e nesta conversa. Ele não inclui raciocínio interno privado, credenciais, sessões ou dados secretos.</p>
+    </section>
+  </main>
+  <footer class="footer wrap">Relatório gerado para transferência do projeto CT Essencial Combat • 2026</footer>
+</body>
+</html>

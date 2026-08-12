@@ -1,0 +1,111 @@
+/* CT Essencial Combat — interações sem dependências */
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.site-header');
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.main-nav');
+  const backTop = document.querySelector('.back-top');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- WhatsApp: monta o link oficial em todos os CTAs ---- */
+  const whatsappNumber = '5575981789140';
+  const whatsappMessage = encodeURIComponent('Olá, encontrei o site do CT Essencial Combat e gostaria de agendar uma aula experimental.');
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+  document.querySelectorAll('.wa-link').forEach(link => {
+    link.href = whatsappUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  });
+
+  /* ---- menu mobile ---- */
+  const closeMenu = () => {
+    nav.classList.remove('open'); document.body.classList.remove('menu-open');
+    menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu');
+    menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  };
+  menuButton.addEventListener('click', () => {
+    const open = nav.classList.toggle('open'); document.body.classList.toggle('menu-open', open);
+    menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menuButton.innerHTML = `<i class="fa-solid fa-${open ? 'xmark' : 'bars'}"></i>`;
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+  /* ---- header ao rolar + botão voltar ao topo + progresso de leitura ---- */
+  const readProgress = document.querySelector('#readProgress');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', scrollY > 30);
+    backTop.classList.toggle('visible', scrollY > 650);
+    if (readProgress) {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      readProgress.style.width = `${max > 0 ? Math.min(scrollY / max, 1) * 100 : 0}%`;
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  backTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+
+  /* ---- nav ativa conforme a seção visível ---- */
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const navLinks = [...nav.querySelectorAll('a')];
+  const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+  }), { rootMargin: '-35% 0px -55%' });
+  sections.forEach(section => sectionObserver.observe(section));
+
+  /* ---- revelação ao rolar, com leve escalonamento por grupo ---- */
+  const groups = new Map();
+  document.querySelectorAll('[data-reveal]').forEach(el => {
+    const parent = el.parentElement;
+    const index = groups.has(parent) ? groups.get(parent) : 0;
+    groups.set(parent, index + 1);
+    el.style.transitionDelay = reducedMotion ? '0ms' : `${Math.min(index, 5) * 90}ms`;
+  });
+  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+  }), { threshold: .14 });
+  document.querySelectorAll('[data-reveal]').forEach(item => reducedMotion ? item.classList.add('in') : revealObserver.observe(item));
+
+  /* ---- hero: paralaxe suave + brilho seguindo o cursor ---- */
+  const heroMedia = document.querySelector('#heroMedia');
+  const heroGlow = document.querySelector('#heroGlow');
+  const hero = document.querySelector('.hero');
+  // respeita prefers-reduced-motion: vídeos ficam parados no poster
+  if (reducedMotion) document.querySelectorAll('video').forEach(v => v.pause());
+  if (hero && !reducedMotion) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, 900);
+        heroMedia.style.transform = `translateY(${y * 0.18}px) scale(${1 + y * 0.0002})`;
+        ticking = false;
+      });
+    }, { passive: true });
+    hero.addEventListener('pointermove', e => {
+      const rect = hero.getBoundingClientRect();
+      heroGlow.style.setProperty('--gx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      heroGlow.style.setProperty('--gy', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    });
+  }
+
+  /* ---- FAQ: acordeão com altura animada, um item por vez ---- */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const button = item.querySelector('button');
+    const panel = item.querySelector('.faq-panel');
+    panel.style.maxHeight = item.classList.contains('open') ? panel.scrollHeight + 'px' : '0px';
+    button.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(open => {
+        open.classList.remove('open');
+        open.querySelector('button').setAttribute('aria-expanded', 'false');
+        open.querySelector('.faq-panel').style.maxHeight = '0px';
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        button.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---- horários: destaca o dia de hoje ---- */
+  const todayIndex = new Date().getDay(); // 0 = domingo ... 6 = sábado
+  const todayRow = document.querySelector(`.class-schedule tr[data-day="${todayIndex}"]`);
+  if (todayRow) todayRow.classList.add('today');
+});
