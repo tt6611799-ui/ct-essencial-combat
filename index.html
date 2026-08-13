@@ -10,7 +10,7 @@
   <meta property="og:title" content="CT Essencial Combat | Boxe, Muay Thai e Jiu-Jitsu">
   <meta property="og:description" content="Disciplina, técnica e evolução em cada treino. Agende sua aula experimental.">
   <meta property="og:image" content="assets/images/logo-essencial-combat.png">
-  <link rel="icon" href="assets/images/logo-essencial-combat.png">
+  <link rel="icon" href="assets/images/logo-essencial-combat-v2-128.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -24,7 +24,7 @@
 
   <header class="site-header" id="header">
     <div class="container nav-wrap">
-      <a class="brand" href="#inicio"><img src="assets/images/logo-essencial-combat-v2.png" alt="Logo CT Essencial Combat"><span>ESSENCIAL <b>COMBAT</b></span></a>
+      <a class="brand" href="#inicio"><img src="assets/images/logo-essencial-combat-v2-128.png" alt="Logo CT Essencial Combat"><span>ESSENCIAL <b>COMBAT</b></span></a>
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars"></i></button>
       <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
         <a href="#modalidades">Modalidades</a><a href="#planos">Planos</a><a href="#professores">Professores</a><a href="#horarios">Horários</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
@@ -36,10 +36,12 @@
   <main id="conteudo">
 
     <section class="hero" id="inicio">
-      <video class="hero-media" id="heroMedia" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-anderson-poster.jpg" aria-hidden="true">
-        <source src="assets/video/hero-anderson-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
-        <source src="assets/video/hero-anderson.mp4" type="video/mp4">
-      </video>
+      <video class="hero-media js-video" id="heroMedia" autoplay muted loop playsinline preload="auto"
+             poster="assets/video/hero-treino-poster.jpg"
+             data-mobile="assets/video/hero-treino-mobile.mp4"
+             data-desktop="assets/video/hero-treino.mp4"
+             data-poster-mobile="assets/video/hero-treino-poster-mobile.jpg"
+             aria-hidden="true"></video>
       <div class="hero-shade"></div>
       <div class="hero-glow" id="heroGlow"></div>
       <div class="container hero-grid">
@@ -146,7 +148,7 @@
 
         <div class="partners" data-reveal>
           <span class="partners-flag">Diferencial do CT Essencial Combat</span>
-          <img class="partners-img" src="assets/images/parceiros-wellhub-totalpass.png" alt="Selo de parceria: CT Essencial Combat aceita Wellhub e TotalPass" width="1774" height="887">
+          <img class="partners-img" src="assets/images/parceiros-wellhub-totalpass.jpg" alt="Selo de parceria: CT Essencial Combat aceita Wellhub e TotalPass" width="1774" height="887">
           <p>Também aceitamos <b>Wellhub</b> e <b>TotalPass</b></p>
         </div>
       </div>
@@ -171,10 +173,11 @@
       <div class="container start">
         <div class="start-visual" data-reveal>
           <div class="frame">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/video/comecar-poster.jpg" aria-label="Professor orientando aluno durante treino de Boxe">
-              <source src="assets/video/comecar-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
-              <source src="assets/video/comecar.mp4" type="video/mp4">
-            </video>
+            <video class="js-video" autoplay muted loop playsinline preload="metadata"
+                   poster="assets/video/comecar-poster.jpg"
+                   data-mobile="assets/video/comecar-mobile.mp4"
+                   data-desktop="assets/video/comecar.mp4"
+                   aria-label="Professor orientando aluno durante treino de Boxe"></video>
           </div>
           <div class="start-quote">“Você não precisa estar pronto. Precisa apenas começar.”</div>
         </div>
@@ -200,13 +203,13 @@
           <h2>TREINE COM QUEM ENTENDE DE <em>EVOLUÇÃO</em></h2>
         </div>
         <div class="coach-grid">
-          <article class="coach" data-reveal><img src="assets/images/equipe/anderson-boxe-banner.png" alt="Anderson, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Anderson</h3><p>Manoplas, fundamentos e movimentação.</p></div></article>
-          <article class="coach" data-reveal><img src="assets/images/equipe/derick-boxe.png" alt="Derick, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Derick</h3><p>Força, foco e fundamentos técnicos do Boxe.</p></div></article>
-          <article class="coach" data-reveal><img src="assets/images/equipe/pedro-boxe.png" alt="Pedro, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Pedro</h3><p>Evolução técnica, confiança e segurança.</p></div></article>
-          <article class="coach" data-reveal><img src="assets/images/equipe/marclei-boxe.png" alt="Marclei, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Marclei</h3><p>Técnica, potência e resistência.</p></div></article>
-          <article class="coach" data-reveal><img src="assets/images/equipe/alan-muaythai.png" alt="Alan, instrutor de Muay Thai do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Muay Thai</span><h3>Alan</h3><p>Manoplas, potência e condicionamento.</p></div></article>
-          <article class="coach" data-reveal><img src="assets/images/equipe/marcelo-muaythai.png" alt="Marcelo, instrutor de Muay Thai do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Muay Thai</span><h3>Marcelo</h3><p>Técnica, intensidade e superação.</p></div></article>
-          <article class="coach" data-reveal><img src="assets/images/equipe/jonathas-jiujitsu.png" alt="Jonathas, professor de Jiu-Jitsu do CT Essencial Combat, faixa preta" loading="lazy"><div class="info"><span>Professor · Jiu-Jitsu</span><h3>Jonathas</h3><p>Estratégia, controle e defesa pessoal.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/anderson-boxe-banner.jpg" alt="Anderson, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Anderson</h3><p>Manoplas, fundamentos e movimentação.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/derick-boxe.jpg" alt="Derick, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Derick</h3><p>Força, foco e fundamentos técnicos do Boxe.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/pedro-boxe.jpg" alt="Pedro, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Pedro</h3><p>Evolução técnica, confiança e segurança.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/marclei-boxe.jpg" alt="Marclei, instrutor de Boxe do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Boxe</span><h3>Marclei</h3><p>Técnica, potência e resistência.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/alan-muaythai.jpg" alt="Alan, instrutor de Muay Thai do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Muay Thai</span><h3>Alan</h3><p>Manoplas, potência e condicionamento.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/marcelo-muaythai.jpg" alt="Marcelo, instrutor de Muay Thai do CT Essencial Combat" loading="lazy"><div class="info"><span>Instrutor · Muay Thai</span><h3>Marcelo</h3><p>Técnica, intensidade e superação.</p></div></article>
+          <article class="coach" data-reveal><img src="assets/images/equipe/jonathas-jiujitsu.jpg" alt="Jonathas, professor de Jiu-Jitsu do CT Essencial Combat, faixa preta" loading="lazy"><div class="info"><span>Professor · Jiu-Jitsu</span><h3>Jonathas</h3><p>Estratégia, controle e defesa pessoal.</p></div></article>
         </div>
       </div>
     </section>
@@ -292,7 +295,7 @@
   <footer>
     <div class="container">
       <div class="footer-row">
-        <a class="footer-brand" href="#inicio"><img src="assets/images/logo-essencial-combat-v2.png" alt="Logo CT Essencial Combat"><span>ESSENCIAL <b>COMBAT</b></span></a>
+        <a class="footer-brand" href="#inicio"><img src="assets/images/logo-essencial-combat-v2-128.png" alt="Logo CT Essencial Combat"><span>ESSENCIAL <b>COMBAT</b></span></a>
         <p class="footer-tag">Disciplina, coragem, humildade, persistência e companheirismo — os valores que movem o CT Essencial Combat.</p>
         <nav class="footer-links"><a href="#modalidades">Modalidades</a><a href="#planos">Planos</a><a href="#professores">Professores</a><a href="#horarios">Horários</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a></nav>
       </div>

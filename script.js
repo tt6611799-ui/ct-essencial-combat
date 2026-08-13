@@ -61,19 +61,61 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: .14 });
   document.querySelectorAll('[data-reveal]').forEach(item => reducedMotion ? item.classList.add('in') : revealObserver.observe(item));
 
+  /* ---- vídeos ----
+     A fonte é escolhida aqui, e não por <source media>, porque esse atributo
+     só é garantido dentro de <picture>: navegadores como o Safari podem ignorá-lo
+     e servir o arquivo pequeno também no desktop.
+
+     Sobre o autoplay: o iOS bloqueia quando o Modo de Baixo Consumo está ligado.
+     Não dá para forçar — mas o bloqueio cai assim que a pessoa interage com a
+     página. Então o vídeo é mantido no lugar (nunca vira imagem fixa) e a
+     reprodução é tentada de novo a cada toque, rolagem ou volta para a aba.
+     O botão de play nativo do iOS fica escondido pelo CSS. */
+  document.querySelectorAll('.js-video').forEach(video => {
+    const noCelular = innerWidth <= 760;
+    const fonte = noCelular ? video.dataset.mobile : video.dataset.desktop;
+    // o vídeo do celular tem recorte próprio; a capa precisa acompanhar
+    if (noCelular && video.dataset.posterMobile) video.poster = video.dataset.posterMobile;
+
+    // quem pediu menos movimento no sistema recebe só a imagem de capa
+    if (reducedMotion) {
+      const img = document.createElement('img');
+      img.src = video.getAttribute('poster');
+      img.alt = video.getAttribute('aria-label') || '';
+      img.className = video.className.replace('js-video', '').trim();
+      if (video.id) img.id = video.id;
+      if (video.hasAttribute('aria-hidden')) img.setAttribute('aria-hidden', 'true');
+      video.replaceWith(img);
+      return;
+    }
+
+    if (fonte) video.src = fonte;
+
+    const tentar = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
+    const gatilhos = ['touchstart', 'pointerdown', 'scroll', 'keydown'];
+    const soltar = () => gatilhos.forEach(e => removeEventListener(e, aoInteragir));
+    function aoInteragir() { if (video.paused) tentar(); }
+
+    tentar();
+    video.addEventListener('playing', soltar, { once: true });
+    gatilhos.forEach(e => addEventListener(e, aoInteragir, { passive: true }));
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && video.paused) tentar();
+    });
+  });
+
   /* ---- hero: paralaxe suave + brilho seguindo o cursor ---- */
-  const heroMedia = document.querySelector('#heroMedia');
   const heroGlow = document.querySelector('#heroGlow');
   const hero = document.querySelector('.hero');
-  // respeita prefers-reduced-motion: vídeos ficam parados no poster
-  if (reducedMotion) document.querySelectorAll('video').forEach(v => v.pause());
   if (hero && !reducedMotion) {
     let ticking = false;
     addEventListener('scroll', () => {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
         const y = Math.min(scrollY, 900);
-        heroMedia.style.transform = `translateY(${y * 0.18}px) scale(${1 + y * 0.0002})`;
+        // busca a cada quadro porque o vídeo pode ter virado imagem de capa
+        const media = document.querySelector('#heroMedia');
+        if (media) media.style.transform = `translateY(${y * 0.18}px) scale(${1 + y * 0.0002})`;
         ticking = false;
       });
     }, { passive: true });
