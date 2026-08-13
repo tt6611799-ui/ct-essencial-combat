@@ -60,6 +60,12 @@ h1,h2,h3,h4,p{margin:0}
 .grain{position:fixed;inset:0;z-index:2000;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
+/* ===== ícones =====
+   Sprite SVG embutido no HTML no lugar do Font Awesome, que baixava 293 KB de
+   webfonts para exibir 20 ícones. Herdam a cor do texto, como o <i> fazia. */
+.ic-sprite{display:none}
+.ic{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.125em}
+
 /* ===== eyebrow / kicker ===== */
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--bright-2);font-size:11.5px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
 .eyebrow:before{content:"";width:26px;height:1px;background:var(--bright-2)}
@@ -245,16 +251,6 @@ video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opa
 .coach span{color:var(--bright-2);font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
 .coach h3{font:800 27px/1 var(--title);text-transform:uppercase;margin:6px 0 6px;color:#fff}
 .coach p{font-size:11.5px;color:#a6b2bc;max-width:220px}
-
-/* Em tela de toque não existe hover, então o preto e branco das fotos nunca saía
-   e os professores ficavam sempre escuros. Aqui a cor entra sozinha conforme o
-   card aparece na rolagem, e o degradê fica mais leve para o rosto respirar. */
-@media(hover:none){
-  .coach img{filter:grayscale(.9) contrast(1.05);transition:filter .9s var(--ease-out)}
-  .coach.in img{filter:grayscale(0) contrast(1.02)}
-  .coach .info{background:linear-gradient(0deg,rgba(3,6,10,.95),rgba(3,6,10,.55) 38%,transparent 78%);transition:background .9s var(--ease-out)}
-  .coach.in .info{background:linear-gradient(0deg,rgba(3,6,10,.9),rgba(3,6,10,.2) 42%,transparent 72%)}
-}
 
 /* ===== horários ===== */
 .class-schedule{overflow-x:auto;border:1px solid #d9e1e8;box-shadow:var(--shadow-soft);background:#fff}

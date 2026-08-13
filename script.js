@@ -18,12 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeMenu = () => {
     nav.classList.remove('open'); document.body.classList.remove('menu-open');
     menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu');
-    menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    menuButton.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg>';
   };
   menuButton.addEventListener('click', () => {
     const open = nav.classList.toggle('open'); document.body.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-    menuButton.innerHTML = `<i class="fa-solid fa-${open ? 'xmark' : 'bars'}"></i>`;
+    menuButton.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-${open ? 'xmark' : 'bars'}"/></svg>`;
   });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
@@ -89,19 +89,45 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    if (fonte) video.src = fonte;
-
     const tentar = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
     const gatilhos = ['touchstart', 'pointerdown', 'scroll', 'keydown'];
     const soltar = () => gatilhos.forEach(e => removeEventListener(e, aoInteragir));
     function aoInteragir() { if (video.paused) tentar(); }
 
-    tentar();
-    video.addEventListener('playing', soltar, { once: true });
-    gatilhos.forEach(e => addEventListener(e, aoInteragir, { passive: true }));
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && video.paused) tentar();
-    });
+    const iniciar = () => {
+      if (fonte && !video.src) video.src = fonte;
+      tentar();
+      video.addEventListener('playing', soltar, { once: true });
+      gatilhos.forEach(e => addEventListener(e, aoInteragir, { passive: true }));
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && video.paused) tentar();
+      });
+    };
+
+    // Só o vídeo da primeira tela baixa de imediato. Os de baixo esperam chegar
+    // perto da viewport — a capa aparece enquanto isso, então nada fica vazio.
+    if (video.getBoundingClientRect().top < innerHeight) {
+      iniciar(); return;
+    }
+
+    let carregado = false;
+    const carregarUmaVez = () => {
+      if (carregado) return;
+      carregado = true;
+      observador.disconnect();
+      removeEventListener('scroll', aoRolar);
+      iniciar();
+    };
+    // rede de segurança: se o IntersectionObserver não disparar por qualquer motivo,
+    // a checagem por rolagem garante que o vídeo ainda assim carregue
+    const aoRolar = () => {
+      if (video.getBoundingClientRect().top < innerHeight + 300) carregarUmaVez();
+    };
+    const observador = new IntersectionObserver(entradas => {
+      if (entradas[0].isIntersecting) carregarUmaVez();
+    }, { rootMargin: '300px 0px' });
+    observador.observe(video);
+    addEventListener('scroll', aoRolar, { passive: true });
   });
 
   /* ---- hero: paralaxe suave + brilho seguindo o cursor ---- */
